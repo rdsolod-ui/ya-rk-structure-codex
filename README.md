@@ -53,6 +53,18 @@ npx --yes skills add rdsolod-ui/ya-rk-structure-codex \
   --yes
 ```
 
+For a reproducible install pinned to this release:
+
+```bash
+npx --yes skills@1.5.20 add \
+  https://github.com/rdsolod-ui/ya-rk-structure-codex/tree/v0.3.1 \
+  --skill ya-rk-structure-codex \
+  --agent codex \
+  --global \
+  --copy \
+  --yes
+```
+
 Invoke it with:
 
 ```text
@@ -215,7 +227,8 @@ python3 -m py_compile \
   skills/ya-rk-structure-codex/scripts/plan_binary_experiment.py \
   skills/ya-rk-structure-codex/scripts/analyze_experiment.py \
   tools/validate_skill.py \
-  tools/package_release.py
+  tools/package_release.py \
+  tools/verify_release.py
 npx --yes skills@1.5.20 add . --list
 ```
 
@@ -223,10 +236,22 @@ Build a release package from a clean checkout whose `HEAD` is the requested
 tag:
 
 ```bash
-python3 tools/package_release.py v0.3.0
+python3 tools/package_release.py v0.3.1
+python3 tools/verify_release.py \
+  dist/ya-rk-structure-codex-v0.3.1.zip
 ```
 
-The command creates a source ZIP and adjacent SHA-256 checksum in `dist/`.
+The package command accepts only a clean checkout whose `HEAD` is the requested
+tag. It creates three adjacent assets in `dist/`:
+
+- a source ZIP built by `git archive` with the full source commit embedded;
+- a checksum file covering both the ZIP and manifest;
+- a machine-readable manifest with tag/commit provenance and per-file SHA-256
+  inventory.
+
+The verifier rejects a digest or inventory mismatch, an incorrect embedded
+commit, missing required skill files, duplicate/unsafe paths, symlinks,
+encrypted entries, oversized bundles, and sensitive file classes.
 
 ## Research basis
 

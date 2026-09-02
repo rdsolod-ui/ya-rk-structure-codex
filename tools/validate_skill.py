@@ -339,6 +339,7 @@ def validate_repository(root: Path) -> list[str]:
         ".github/workflows/validate.yml",
         "docs/research-basis.md",
         "tools/package_release.py",
+        "tools/verify_release.py",
     )
     for required in required_files:
         if not (root / required).is_file():

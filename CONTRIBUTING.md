@@ -36,6 +36,10 @@ python3 -m py_compile \
   skills/ya-rk-structure-codex/scripts/plan_binary_experiment.py \
   skills/ya-rk-structure-codex/scripts/analyze_experiment.py \
   tools/validate_skill.py \
-  tools/package_release.py
+  tools/package_release.py \
+  tools/verify_release.py
 npx --yes skills@1.5.20 add . --list
 ```
+
+For a tag, also build the three release assets and run `verify_release.py` on
+the ZIP before publication. Never hand-edit a generated manifest or checksum.

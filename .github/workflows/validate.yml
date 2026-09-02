@@ -42,7 +42,15 @@ jobs:
             skills/ya-rk-structure-codex/scripts/plan_binary_experiment.py \
             skills/ya-rk-structure-codex/scripts/analyze_experiment.py \
             tools/validate_skill.py \
-            tools/package_release.py
+            tools/package_release.py \
+            tools/verify_release.py
+
+      - name: Build and verify tagged release bundle
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          python3 tools/package_release.py "${GITHUB_REF_NAME}"
+          python3 tools/verify_release.py \
+            "dist/ya-rk-structure-codex-${GITHUB_REF_NAME}.zip"
 
       - name: Verify Skills CLI discovery
         run: npx --yes skills@1.5.20 add . --list

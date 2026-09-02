@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here.
 
+## [0.3.1] - 2026-09-02
+
+- Added a machine-readable release manifest with tag, full commit SHA, archive
+  digest, size, prefix, required files, and a SHA-256 inventory for every file.
+- Added a dependency-free release verifier for checksum integrity, embedded Git
+  provenance, manifest consistency, required contents, archive limits, path
+  traversal, symlinks, encryption, and sensitive file classes.
+- Extended tag CI to build and verify the exact release bundle.
+- Added adversarial release-package tests covering tampering, unsafe paths,
+  symlinks, and missing required files.
+
 ## [0.3.0] - 2026-09-02
 
 - Added a dependency-free sample planner for fixed-horizon, equal-arm binary
