@@ -1,4 +1,4 @@
 interface:
   display_name: "Yandex Direct EPK Structure"
-  short_description: "Design EPK structures and hypothesis cells"
-  default_prompt: "Use $ya-rk-structure-codex to design or validate a Yandex Direct EPK as campaign to group to ResponsiveAd, including coherent hypothesis cells and measurement gates; do not execute live changes."
+  short_description: "Design EPK structures and controlled experiments"
+  default_prompt: "Use $ya-rk-structure-codex to design or validate a Yandex Direct EPK as campaign to group to ResponsiveAd, including coherent hypothesis cells, binary A/B sample planning, result gates, and non-authorizing decisions; do not execute live changes."

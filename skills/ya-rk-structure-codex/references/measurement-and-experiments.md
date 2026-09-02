@@ -4,6 +4,10 @@ Read this reference before interpreting element reports, comparing ads,
 designing a campaign A/B experiment, or deciding that a creative hypothesis
 won.
 
+For fixed-horizon sample calculation, sample ratio mismatch, aggregate binary
+counts, confidence intervals, and machine-readable decision states, continue
+with `experiment-results.md`.
+
 ## Three evidence levels
 
 ### 1. Element screening
@@ -105,3 +109,8 @@ only to persuasion. Analyze Search and Networks as separate strata.
 An ordinal backlog score orders work; it is not predicted lift, probability of
 success, or financial value. Use `scripts/score_hypotheses.py` only after the
 evidence behind each 1–5 score has been documented.
+
+The offline result analyzer is deliberately narrower than this measurement
+model: it supports only a binary primary rate in two independent arms. Use a
+different preregistered method for continuous, monetary, ratio, clustered,
+repeated-user, multi-arm, or sequential designs.

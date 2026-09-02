@@ -98,6 +98,13 @@ within-group comparisons as screening. For a causal campaign A/B plan, hold
 personalization and all non-factors constant, declare audience allocation and
 proportional budgets, and pre-register statistics and maturation.
 
+When the primary metric is a binary rate, read `experiment-results.md`, freeze
+the hypothesis artifact and hash, calculate the planned sample, and keep the
+result in a separate `experiment-result/1.0` artifact. Do not analyze CPA,
+revenue, profit, ROAS, or repeated-user data with the binary helper. Treat a
+sample ratio mismatch as an invalid result and never turn `winner` into
+automatic rollout authorization.
+
 ## 7. Validate offline
 
 From the skill directory:
@@ -108,6 +115,8 @@ python3 scripts/validate_blueprint.py --json examples/blueprint.example.json
 python3 scripts/resolve_effective_settings.py examples/blueprint.example.json
 python3 scripts/validate_hypothesis_blueprint.py examples/hypothesis-blueprint.example.json
 python3 scripts/score_hypotheses.py examples/hypothesis-blueprint.example.json
+python3 scripts/plan_binary_experiment.py --baseline-rate 0.05 --mde-absolute 0.01 --direction increase --alpha 0.05 --power 0.80 --minimum-exposure-days 28 --maturation-days 7 --daily-observations-per-variant 1000
+python3 scripts/analyze_experiment.py examples/experiment-result.example.json
 ```
 
 The validator exposes two finding buckets:
@@ -135,10 +144,13 @@ Return:
    postchecks, and a machine-readable `stage_manifest` containing
    `target_reference`, `preflight_snapshot`, `diff_reference`, `rollback_plan`,
    and a nonempty `postchecks` list;
-7. explicit statement that no live write occurred.
+7. explicit statement that no live write occurred;
 8. when hypotheses are in scope, causal chain, evidence level, primary and
    guardrail metrics, statistical unknowns, compatibility assertions, and the
-   transparent ordinal backlog score.
+   transparent ordinal backlog score;
+9. when a binary experiment result is in scope, frozen hypothesis hash,
+   allocation/SRM check, readiness and validity gates, effect interval,
+   guardrails, decision reasons, limitations, and explicit non-authorization.
 
 ## Portable JSON shape
 

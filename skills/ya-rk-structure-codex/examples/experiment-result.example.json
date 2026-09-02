@@ -1,0 +1,139 @@
+{
+  "schema_version": "experiment-result/1.0",
+  "mode": "review",
+  "execute": false,
+  "test_method": "campaign_ab",
+  "hypothesis": {
+    "id": "HYP-001",
+    "blueprint_sha256": "4daa481c031704328c0d46fa287ca240cd65c966ac8cd56ea5022db83efc0c32",
+    "pre_registration_reference": "Synthetic frozen Hypothesis Blueprint 1.0 fixture"
+  },
+  "analysis_cutoff": "2026-02-04",
+  "data_source": {
+    "status": "confirmed",
+    "reference": "Synthetic fixture generated for public tests; no advertiser data",
+    "metric_definition": "One paid outcome per eligible synthetic click",
+    "deduplication_rule": "One outcome per synthetic order identifier",
+    "attribution_and_cutoff": "The same synthetic attribution window and cutoff apply to both variants"
+  },
+  "primary_metric": {
+    "name": "paid_conversion_rate",
+    "unit": "binary_rate",
+    "direction": "increase",
+    "alpha": 0.05,
+    "mde_absolute": 0.01
+  },
+  "readiness": {
+    "planned_sample_per_variant": 8158,
+    "planned_minimum_exposure_days": 14,
+    "actual_exposure_days": 28,
+    "maturation_window_days": 7,
+    "maturation_complete": true,
+    "full_business_cycles": 4
+  },
+  "allocation_check": {
+    "unit": "assigned_audience",
+    "expected_percent": {
+      "control": 50,
+      "variant": 50
+    },
+    "observed": {
+      "control": 20000,
+      "variant": 20000
+    },
+    "srm_alpha": 0.001
+  },
+  "variants": [
+    {
+      "role": "control",
+      "name": "Synthetic current factual title",
+      "observations": 10000,
+      "outcomes": 500
+    },
+    {
+      "role": "variant",
+      "name": "Synthetic title with verified eligibility condition",
+      "observations": 10000,
+      "outcomes": 650
+    }
+  ],
+  "validity_gates": [
+    {
+      "name": "randomized_audience_split",
+      "status": "pass",
+      "evidence": "Synthetic fixture declares stable audience allocation"
+    },
+    {
+      "name": "proportional_budgets",
+      "status": "pass",
+      "evidence": "Synthetic fixture uses equal allocation and equal available budgets"
+    },
+    {
+      "name": "data_source_verified",
+      "status": "pass",
+      "evidence": "Synthetic counts reconcile to the generated fixture"
+    },
+    {
+      "name": "tracking_verified",
+      "status": "pass",
+      "evidence": "Synthetic event counts pass fixture reconciliation"
+    },
+    {
+      "name": "moderation_symmetry",
+      "status": "pass",
+      "evidence": "Synthetic variants are assumed available for the same modeled period"
+    },
+    {
+      "name": "factor_isolation",
+      "status": "pass",
+      "evidence": "Only the synthetic prequalification hook differs"
+    },
+    {
+      "name": "attribution_constant",
+      "status": "pass",
+      "evidence": "The synthetic attribution rule is identical"
+    },
+    {
+      "name": "personalization_controlled",
+      "status": "pass",
+      "evidence": "Personalization is held off in both synthetic variants"
+    },
+    {
+      "name": "no_mid_test_changes",
+      "status": "pass",
+      "evidence": "The synthetic fixture contains no intervention changes"
+    },
+    {
+      "name": "placement_strata_separate",
+      "status": "pass",
+      "evidence": "The fixture models Search as a separate stratum"
+    },
+    {
+      "name": "platform_learning_and_data_floor",
+      "status": "pass",
+      "evidence": "The synthetic fixture exceeds its declared exposure and data floors"
+    },
+    {
+      "name": "traffic_mix_reviewed",
+      "status": "pass",
+      "evidence": "The synthetic query and exposure mix is declared comparable"
+    }
+  ],
+  "guardrails": [
+    {
+      "name": "refund_rate",
+      "unit": "binary_rate",
+      "direction": "not_increase",
+      "max_absolute_change": 0.02,
+      "control": {
+        "observations": 500,
+        "outcomes": 30
+      },
+      "variant": {
+        "observations": 650,
+        "outcomes": 35
+      }
+    }
+  ],
+  "notes": "Fully synthetic winner-shaped fixture for validating analysis mechanics; it is not campaign evidence or an expected result."
+}

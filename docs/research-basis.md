@@ -70,6 +70,35 @@ causal chain, pre-registration contract, and ordinal prioritization formula are
 project methodology built on those constraints; they are not Yandex product
 claims.
 
+## Binary experiment decision method
+
+The v0.3.0 extension keeps Yandex platform readiness separate from statistical
+power. Yandex's current campaign experiment guidance remains the authority for
+audience splitting, proportional budgets, strategy learning, conversion volume,
+budget intervals, and the platform report:
+
+- [Campaign A/B experiments](https://yandex.ru/support/direct/ru/campaigns/experiments)
+
+The offline planner and analyzer implement a narrow project methodology for one
+binary primary rate in two independent, equally planned arms. The calculation
+and interval choices were cross-checked against public statistical references:
+
+- [statsmodels two-independent-sample z-test power solver](https://www.statsmodels.org/dev/generated/statsmodels.stats.power.zt_ind_solve_power.html)
+- [NIST/SEMATECH proportion procedures](https://www.itl.nist.gov/div898/handbook/toolaids/pff/prc.pdf)
+
+The planner uses the conventional large-sample normal approximation for two
+independent proportions. The analyzer uses the pooled null standard error for a
+two-sided z-test and a Newcombe-Wilson interval for the absolute difference.
+Sample ratio mismatch uses a large-sample assignment-ratio check based on the
+actual randomization unit. These formulas, validity gates, guardrail policy, and
+decision precedence are repository methodology; they are not supplied or
+endorsed by Yandex.
+
+The tools explicitly exclude continuous and financial metrics, ratios such as
+CPA and ROAS, clustered or repeated-user observations, multi-arm correction,
+adaptive delivery, and sequential peeking. Their output is an offline review
+artifact, never permission to publish or modify a live campaign.
+
 ## Evidence policy
 
 Each field should retain one of four labels: documented API behavior,

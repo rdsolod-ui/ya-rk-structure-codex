@@ -2,6 +2,21 @@
 
 All notable changes to this project are documented here.
 
+## [0.3.0] - 2026-09-02
+
+- Added a dependency-free sample planner for fixed-horizon, equal-arm binary
+  experiments with explicit alpha, power, absolute MDE, exposure, maturation,
+  and volume assumptions.
+- Added the `experiment-result/1.0` aggregate result contract and synthetic
+  normative example.
+- Added a strict two-proportion analyzer with effect sizes, Newcombe-Wilson
+  interval, two-sided p-value, readiness gates, data-lineage gates, guardrails,
+  and deterministic winner/loser/inconclusive/invalid precedence.
+- Added a sample ratio mismatch check based on the actual randomization unit.
+- Declared unsupported statistical cases and made every result explicitly
+  non-authorizing for rollout or live Yandex Direct changes.
+- Added synthetic unit and adversarial coverage for planning and result logic.
+
 ## [0.2.0] - 2026-09-02
 
 - Added a public-safe causal model for combinatorial campaign hypotheses.

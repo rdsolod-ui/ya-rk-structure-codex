@@ -1,6 +1,6 @@
 ---
 name: ya-rk-structure-codex
-description: Design, review, validate, and safely stage three-layer Yandex Direct Unified Performance Campaign structures across UnifiedCampaign, UnifiedAdGroup, and ResponsiveAd. Use for campaign architecture, field ownership, inheritance and effective-state resolution, UI-to-API mapping, combinatorial hypothesis cells, experiment blueprints, supplied-export review, or add/update change planning. Not for performance audits, keyword research, ongoing campaign management, API execution, or live account changes.
+description: Design, review, validate, and safely stage three-layer Yandex Direct Unified Performance Campaign structures across UnifiedCampaign, UnifiedAdGroup, and ResponsiveAd. Use for campaign architecture, field ownership, inheritance and effective-state resolution, UI-to-API mapping, combinatorial hypothesis cells, binary A/B sample planning and result decisions, supplied-export review, or add/update change planning. Not for performance audits, keyword research, ongoing campaign management, API execution, or live account changes.
 ---
 
 # Yandex Direct campaign structure
@@ -69,6 +69,14 @@ skill never authorizes a Yandex Direct write.
     numeric inputs as `requires_confirmation`, never plausible-looking guesses.
 14. Do not call conversion value or fixed microgoal value revenue. Financial
     decisions need a named paid-order or ledger source and refund handling.
+15. For a causal binary campaign A/B test, freeze the hypothesis hash, metric,
+    MDE, alpha, power, sample, cutoff, maturation, guardrails, and decision rules
+    before exposure. A result with a failed validity gate or sample ratio
+    mismatch is `invalid`, not a winner or loser.
+16. Use the bundled statistical tools only for two independent arms and a
+    binary primary rate. Do not apply their p-values to CPA, revenue, profit,
+    ROAS, ratio metrics, repeated users, clusters, peeking, or adaptive
+    screening. A `winner` never authorizes rollout or a live write.
 
 ## Read only the supporting detail needed
 
@@ -90,6 +98,9 @@ skill never authorizes a Yandex Direct write.
   angles, hooks, coherent `ResponsiveAd` cells, and metric ownership.
 - Read `references/measurement-and-experiments.md` before comparing elements or
   ads, creating an A/B plan, scoring a backlog, or declaring a winner.
+- Read `references/experiment-results.md` before calculating a binary sample,
+  checking SRM, analyzing aggregate result counts, or assigning a decision
+  state.
 - Read `references/official-sources.md` when a contract may have changed or an
   exact API payload is needed. Refresh official pages before a live write.
 
@@ -115,6 +126,16 @@ python3 scripts/validate_hypothesis_blueprint.py path/to/hypotheses.json
 python3 scripts/score_hypotheses.py path/to/hypotheses.json
 ```
 
+Plan and analyze a fixed-horizon, two-arm binary experiment:
+
+```bash
+python3 scripts/plan_binary_experiment.py \
+  --baseline-rate 0.05 --mde-absolute 0.01 --direction increase \
+  --alpha 0.05 --power 0.80 --minimum-exposure-days 28 \
+  --maturation-days 7 --daily-observations-per-variant 1000
+python3 scripts/analyze_experiment.py path/to/experiment-result.json
+```
+
 Use `examples/hypothesis-blueprint.example.json` as the normative Hypothesis
 Blueprint 1.0 example. Its score is an ordinal scheduling aid, never a forecast
 of lift, win probability, or revenue.
@@ -134,6 +155,9 @@ Return:
 5. UI/API gaps and manual gates;
 6. validation findings and moderation/learning consequences;
 7. staged diff, rollback, and postchecks when changes are contemplated;
-8. exact actions performed and explicitly not performed.
+8. exact actions performed and explicitly not performed;
 9. when hypotheses are in scope, the causal chain, inference level, measurement
-   contract, compatibility assertions, and ranked backlog with score evidence.
+   contract, compatibility assertions, and ranked backlog with score evidence;
+10. for a completed binary A/B test, frozen hypothesis identity, readiness,
+    validity and SRM gates, effect with interval, decision reasons, guardrails,
+    limitations, and an explicit `decision_authorizes_rollout=false`.

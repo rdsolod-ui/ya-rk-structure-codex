@@ -4,7 +4,7 @@
   "groupings": [
     {
       "title": "Yandex Direct campaign structure",
-      "description": "Three-layer campaign, group and responsive-ad blueprints with inheritance, coherent hypothesis cells and approval gates.",
+      "description": "Three-layer campaign, group and responsive-ad blueprints with hypothesis cells, binary experiment decisions and approval gates.",
       "skills": [
         "ya-rk-structure-codex"
       ]

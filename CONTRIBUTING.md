@@ -17,6 +17,12 @@ barrier, offer, angle, and landing. Preserve the distinction between adaptive
 screening and causal confirmation. Synthetic scores and examples must never be
 presented as expected lift or advertiser evidence.
 
+For experiment-result changes, preserve the strict two-arm binary scope,
+preregistration identity, confirmed aggregate lineage, SRM check, validity and
+readiness precedence, and `decision_authorizes_rollout=false`. Do not extend a
+large-sample binary formula to financial, ratio, clustered, repeated-user,
+multi-arm, adaptive, or sequential data by analogy.
+
 Before opening a pull request, run:
 
 ```bash
@@ -27,6 +33,8 @@ python3 -m py_compile \
   skills/ya-rk-structure-codex/scripts/resolve_effective_settings.py \
   skills/ya-rk-structure-codex/scripts/validate_hypothesis_blueprint.py \
   skills/ya-rk-structure-codex/scripts/score_hypotheses.py \
+  skills/ya-rk-structure-codex/scripts/plan_binary_experiment.py \
+  skills/ya-rk-structure-codex/scripts/analyze_experiment.py \
   tools/validate_skill.py \
   tools/package_release.py
 npx --yes skills@1.5.20 add . --list

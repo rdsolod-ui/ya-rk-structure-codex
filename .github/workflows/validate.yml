@@ -39,6 +39,8 @@ jobs:
             skills/ya-rk-structure-codex/scripts/resolve_effective_settings.py \
             skills/ya-rk-structure-codex/scripts/validate_hypothesis_blueprint.py \
             skills/ya-rk-structure-codex/scripts/score_hypotheses.py \
+            skills/ya-rk-structure-codex/scripts/plan_binary_experiment.py \
+            skills/ya-rk-structure-codex/scripts/analyze_experiment.py \
             tools/validate_skill.py \
             tools/package_release.py
 

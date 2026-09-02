@@ -51,6 +51,11 @@ have changed—refresh the relevant official pages and the API changelog.
 - [Performance campaign statistics](https://yandex.ru/support/direct/ru/statistics/performance-stat-guide)
 - [Income and conversion value](https://yandex.ru/support/direct/ru/statistics/profit-and-value)
 
+Yandex's experiment page is the authority for platform setup and its report.
+The repository's power approximation, SRM check, confidence interval, and
+decision precedence are project methodology with a deliberately narrower
+binary-data scope; they are not Yandex product behavior.
+
 ## API v5 objects and methods
 
 - [Campaign object](https://yandex.ru/dev/direct/doc/ru/objects/campaign)

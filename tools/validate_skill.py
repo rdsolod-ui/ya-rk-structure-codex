@@ -83,6 +83,7 @@ REQUIRED_RESOURCES = {
     "agents/openai.yaml",
     "examples/blueprint.example.json",
     "examples/hypothesis-blueprint.example.json",
+    "examples/experiment-result.example.json",
     "references/object-model.md",
     "references/campaign-layer.md",
     "references/group-layer.md",
@@ -92,11 +93,14 @@ REQUIRED_RESOURCES = {
     "references/change-control.md",
     "references/hypothesis-model.md",
     "references/measurement-and-experiments.md",
+    "references/experiment-results.md",
     "references/official-sources.md",
     "scripts/resolve_effective_settings.py",
     "scripts/validate_blueprint.py",
     "scripts/validate_hypothesis_blueprint.py",
     "scripts/score_hypotheses.py",
+    "scripts/plan_binary_experiment.py",
+    "scripts/analyze_experiment.py",
 }
 OFFICIAL_SOURCE_URLS = {
     "https://yandex.ru/support/direct/ru/llms.txt",
@@ -241,6 +245,20 @@ def validate_skill(skill_dir: Path) -> list[str]:
                 errors.append("hypothesis example must use hypothesis-blueprint/1.0")
             elif hypothesis_example.get("execute") is not False:
                 errors.append("hypothesis example must keep execute=false")
+
+    experiment_path = skill_dir / "examples" / "experiment-result.example.json"
+    if experiment_path.is_file():
+        try:
+            experiment_example = json.loads(experiment_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            errors.append(f"invalid experiment result example JSON: {exc}")
+        else:
+            if not isinstance(experiment_example, dict):
+                errors.append("experiment result example must be a JSON object")
+            elif experiment_example.get("schema_version") != "experiment-result/1.0":
+                errors.append("experiment example must use experiment-result/1.0")
+            elif experiment_example.get("execute") is not False:
+                errors.append("experiment example must keep execute=false")
 
     offline_scripts = sorted((skill_dir / "scripts").glob("*.py"))
     for script_path in offline_scripts:

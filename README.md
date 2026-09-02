@@ -17,9 +17,11 @@ The skill maps business intent and Yandex Direct UI concepts to API v5
 objects, explains inheritance and effective settings, and produces an
 approval-gated campaign blueprint before any account mutation.
 
-Version 0.2.0 also formalizes combinatorial hypothesis design: one coherent
+Version 0.3.0 formalizes the full controlled-experiment loop: one coherent
 `ResponsiveAd` cell, a pre-registered measurement contract, explicit
-screening-versus-causal inference, and a transparent ordinal backlog score.
+screening-versus-causal inference, a transparent ordinal backlog score, binary
+sample planning, SRM and validity checks, effect intervals, and non-authorizing
+winner/loser/inconclusive/invalid decisions.
 
 It is intentionally narrower than a general Yandex Direct audit skill. It
 does not optimize a live account, call authenticated endpoints or mirror
@@ -87,7 +89,11 @@ npx --yes skills add rdsolod-ui/ya-rk-structure-codex \
 - собрать причинную цепочку гипотезы от сегмента и барьера до оплаченной
   конверсии, не смешивая разные офферы в одной ячейке;
 - отделить адаптивный скрининг элементов от причинного A/B-подтверждения и
-  заранее зафиксировать primary, guardrails, MDE, выборку и окно дозревания.
+  заранее зафиксировать primary, guardrails, MDE, выборку и окно дозревания;
+- рассчитать ориентир выборки для двух вариантов с бинарной метрикой;
+- проверить SRM, полноту дозревания, validity gates, guardrails и получить
+  воспроизводимый статус `winner`, `loser`, `inconclusive` или `invalid` без
+  автоматического разрешения на публикацию.
 
 Пример:
 
@@ -125,6 +131,23 @@ python3 skills/ya-rk-structure-codex/scripts/score_hypotheses.py \
   skills/ya-rk-structure-codex/examples/hypothesis-blueprint.example.json
 ```
 
+The experiment helpers plan a fixed-horizon two-arm binary test and analyze a
+verified aggregate result without network or account access:
+
+```bash
+python3 skills/ya-rk-structure-codex/scripts/plan_binary_experiment.py \
+  --baseline-rate 0.05 \
+  --mde-absolute 0.01 \
+  --direction increase \
+  --alpha 0.05 \
+  --power 0.80 \
+  --minimum-exposure-days 28 \
+  --maturation-days 7 \
+  --daily-observations-per-variant 1000
+python3 skills/ya-rk-structure-codex/scripts/analyze_experiment.py \
+  skills/ya-rk-structure-codex/examples/experiment-result.example.json
+```
+
 The validator rejects live-execution intent, incomplete causal chains,
 multi-factor claims disguised as single-factor tests, causal claims from
 adaptive screening, invalid allocation/statistical fields, incompatible
@@ -133,6 +156,13 @@ personalization, and conversion value mislabeled as revenue. Passing proves
 contract consistency only—not market truth, power, tracking, moderation, or
 future performance. The score ranks a documented backlog on six 1–5 inputs;
 it is not expected lift, win probability, or financial value.
+
+The experiment analyzer supports only one binary primary rate across two
+independent arms. It rejects live intent, incomplete source lineage, broken or
+unknown validity gates, sample ratio mismatch, insufficient exposure/sample,
+immature conversions, and weak large-sample cells. It does not analyze CPA,
+revenue, profit, ROAS, repeated users, clusters, multiple arms, adaptive
+screening, or repeated peeking. Its `winner` state never authorizes rollout.
 
 It is a planning guardrail, not an official Yandex API schema validator. Live
 API capabilities, field limits and enum values can change; re-check the
@@ -146,7 +176,8 @@ skills/ya-rk-structure-codex/
 ├── agents/openai.yaml
 ├── examples/
 │   ├── blueprint.example.json
-│   └── hypothesis-blueprint.example.json
+│   ├── hypothesis-blueprint.example.json
+│   └── experiment-result.example.json
 ├── references/
 │   ├── object-model.md
 │   ├── campaign-layer.md
@@ -157,12 +188,15 @@ skills/ya-rk-structure-codex/
 │   ├── change-control.md
 │   ├── hypothesis-model.md
 │   ├── measurement-and-experiments.md
+│   ├── experiment-results.md
 │   └── official-sources.md
 └── scripts/
     ├── validate_blueprint.py
     ├── resolve_effective_settings.py
     ├── validate_hypothesis_blueprint.py
-    └── score_hypotheses.py
+    ├── score_hypotheses.py
+    ├── plan_binary_experiment.py
+    └── analyze_experiment.py
 ```
 
 The entrypoint stays concise and loads only the reference needed for the
@@ -178,6 +212,8 @@ python3 -m py_compile \
   skills/ya-rk-structure-codex/scripts/resolve_effective_settings.py \
   skills/ya-rk-structure-codex/scripts/validate_hypothesis_blueprint.py \
   skills/ya-rk-structure-codex/scripts/score_hypotheses.py \
+  skills/ya-rk-structure-codex/scripts/plan_binary_experiment.py \
+  skills/ya-rk-structure-codex/scripts/analyze_experiment.py \
   tools/validate_skill.py \
   tools/package_release.py
 npx --yes skills@1.5.20 add . --list
@@ -187,7 +223,7 @@ Build a release package from a clean checkout whose `HEAD` is the requested
 tag:
 
 ```bash
-python3 tools/package_release.py v0.2.0
+python3 tools/package_release.py v0.3.0
 ```
 
 The command creates a source ZIP and adjacent SHA-256 checksum in `dist/`.
