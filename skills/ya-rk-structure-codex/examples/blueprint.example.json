@@ -1,0 +1,201 @@
+{
+  "schema_version": "1.0",
+  "mode": "design",
+  "operation": {
+    "kind": "create"
+  },
+  "write_gate": {
+    "execute": false,
+    "authorized": false,
+    "target_confirmed": false,
+    "dry_run_validated": false,
+    "postflight_readback": false,
+    "authorization_reference": null,
+    "target_reference": null,
+    "preflight_snapshot": null,
+    "rollback_plan": null
+  },
+  "campaign": {
+    "type": "UNIFIED_CAMPAIGN",
+    "name": "PUBLIC EXAMPLE | Search and Network | 2026-09",
+    "bidding_strategy": {
+      "status": "requires_confirmation",
+      "value": null
+    },
+    "budget": {
+      "status": "requires_confirmation",
+      "value": null
+    },
+    "goals": {
+      "status": "requires_confirmation",
+      "value": null
+    },
+    "attribution_model": {
+      "status": "requires_confirmation",
+      "value": null
+    },
+    "placements": [
+      "SEARCH",
+      "NETWORK"
+    ],
+    "tracking_params": {
+      "logical_state": "override",
+      "wire_state": "set",
+      "value": "utm_source=yandex&utm_medium=cpc&utm_campaign={campaign_id}&shared=campaign"
+    },
+    "sitelinks": {
+      "logical_state": "override",
+      "wire_state": "set",
+      "value": "synthetic-sitelink-set"
+    },
+    "callouts": {
+      "logical_state": "override",
+      "wire_state": "set",
+      "value": [
+        "Public example",
+        "No advertiser data"
+      ]
+    },
+    "promo": {
+      "logical_state": "override",
+      "wire_state": "set",
+      "value": {
+        "label": "Example offer",
+        "href": "https://example.invalid/offer"
+      }
+    },
+    "modifiers": [
+      {
+        "type": "MOBILE",
+        "bid_modifier": 110
+      },
+      {
+        "type": "DEMOGRAPHICS",
+        "bid_modifier": 90
+      }
+    ],
+    "groups": [
+      {
+        "type": "UNIFIED_AD_GROUP",
+        "name": "Moscow | Service intent",
+        "region_ids": [
+          213
+        ],
+        "autotargeting": {
+          "enabled": true,
+          "categories": [
+            "TARGET",
+            "NARROW"
+          ],
+          "brand_options": [
+            "WITHOUT_BRAND_MENTIONS"
+          ]
+        },
+        "keywords": [
+          "example service",
+          "sample booking"
+        ],
+        "negative_keywords": [
+          "free"
+        ],
+        "tracking_params": {
+          "logical_state": "inherit",
+          "wire_state": "omitted",
+          "value": null
+        },
+        "sitelinks": {
+          "logical_state": "inherit",
+          "wire_state": "omitted",
+          "value": null
+        },
+        "callouts": {
+          "logical_state": "inherit",
+          "wire_state": "omitted",
+          "value": null
+        },
+        "promo": {
+          "logical_state": "inherit",
+          "wire_state": "omitted",
+          "value": null
+        },
+        "modifiers": [
+          {
+            "type": "MOBILE",
+            "bid_modifier": 120
+          }
+        ],
+        "ads": [
+          {
+            "type": "RESPONSIVE_AD",
+            "name": "Synthetic responsive ad A",
+            "state": "ACTIVE",
+            "titles": [
+              "Example service in Moscow",
+              "Choose a convenient time"
+            ],
+            "texts": [
+              "A synthetic public example for campaign-structure validation.",
+              "Review the offer details on the example page."
+            ],
+            "href": "https://example.invalid/service?shared=href&existing=1",
+            "assets": {
+              "images": [
+                "synthetic-image-hash-a"
+              ],
+              "videos": [
+                "synthetic-video-creative-a"
+              ]
+            },
+            "tracking_params": {
+              "logical_state": "inherit",
+              "wire_state": "omitted",
+              "value": null
+            },
+            "sitelinks": {
+              "logical_state": "inherit",
+              "wire_state": "omitted",
+              "value": null
+            },
+            "callouts": {
+              "logical_state": "inherit",
+              "wire_state": "omitted",
+              "value": null
+            }
+          },
+          {
+            "type": "RESPONSIVE_AD",
+            "name": "Synthetic responsive ad B",
+            "state": "ACTIVE",
+            "titles": [
+              "Plan your example visit"
+            ],
+            "texts": [
+              "This second ad keeps all identifiers and destinations synthetic."
+            ],
+            "href": "https://example.invalid/plan",
+            "assets": {
+              "images": [
+                "synthetic-image-hash-b"
+              ]
+            },
+            "tracking_params": {
+              "logical_state": "inherit",
+              "wire_state": "omitted",
+              "value": null
+            },
+            "sitelinks": {
+              "logical_state": "inherit",
+              "wire_state": "omitted",
+              "value": null
+            },
+            "callouts": {
+              "logical_state": "inherit",
+              "wire_state": "omitted",
+              "value": null
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
