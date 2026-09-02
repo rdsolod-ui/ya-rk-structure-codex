@@ -1,6 +1,6 @@
 ---
 name: ya-rk-structure-codex
-description: Design, review, validate, and safely stage three-layer Yandex Direct Unified Performance Campaign structures across UnifiedCampaign, UnifiedAdGroup, and ResponsiveAd. Use for campaign architecture, field ownership, inheritance and effective-state resolution, UI-to-API mapping, combinatorial ad assembly, supplied-export review, or add/update change planning. Not for performance audits, keyword research, ongoing campaign management, API execution, or live account changes.
+description: Design, review, validate, and safely stage three-layer Yandex Direct Unified Performance Campaign structures across UnifiedCampaign, UnifiedAdGroup, and ResponsiveAd. Use for campaign architecture, field ownership, inheritance and effective-state resolution, UI-to-API mapping, combinatorial hypothesis cells, experiment blueprints, supplied-export review, or add/update change planning. Not for performance audits, keyword research, ongoing campaign management, API execution, or live account changes.
 ---
 
 # Yandex Direct campaign structure
@@ -58,6 +58,17 @@ skill never authorizes a Yandex Direct write.
    Never update a migrated responsive ad through the legacy `TextAd` projection.
 10. Never invent advertiser goals, budgets, values, targeting, claims, IDs,
     UI-only wire fields, or authorization.
+11. Model one `ResponsiveAd` hypothesis cell as one segment/context, one main
+    motive or barrier, one factual offer, one angle, and one landing. Variants
+    express the same thesis; they do not mix unrelated offers.
+12. Treat element and within-group reports as adaptive screening. Reserve a
+    campaign audience-split experiment for causal confirmation and normally
+    change one declared component.
+13. Pre-register one primary metric, diagnostic metrics, guardrails, baseline,
+    MDE, sample, duration, maturation window, and decision rules. Keep unknown
+    numeric inputs as `requires_confirmation`, never plausible-looking guesses.
+14. Do not call conversion value or fixed microgoal value revenue. Financial
+    decisions need a named paid-order or ledger source and refund handling.
 
 ## Read only the supporting detail needed
 
@@ -75,6 +86,10 @@ skill never authorizes a Yandex Direct write.
   validated blueprint and evidence-backed deliverable.
 - Read `references/change-control.md` before any bulk edit, migration, lifecycle
   action, or external mutation.
+- Read `references/hypothesis-model.md` for segments, barriers/motives, offers,
+  angles, hooks, coherent `ResponsiveAd` cells, and metric ownership.
+- Read `references/measurement-and-experiments.md` before comparing elements or
+  ads, creating an A/B plan, scoring a backlog, or declaring a winner.
 - Read `references/official-sources.md` when a contract may have changed or an
   exact API payload is needed. Refresh official pages before a live write.
 
@@ -93,6 +108,17 @@ Resolve URL precedence and bid-modifier effects from a supplied blueprint:
 python3 scripts/resolve_effective_settings.py path/to/blueprint.json
 ```
 
+Validate and rank a separate hypothesis backlog:
+
+```bash
+python3 scripts/validate_hypothesis_blueprint.py path/to/hypotheses.json
+python3 scripts/score_hypotheses.py path/to/hypotheses.json
+```
+
+Use `examples/hypothesis-blueprint.example.json` as the normative Hypothesis
+Blueprint 1.0 example. Its score is an ordinal scheduling aid, never a forecast
+of lift, win probability, or revenue.
+
 These tools validate the skill's portable blueprint contract. They are not a
 replacement for Yandex API request validation, current account readback,
 moderation, or UI inspection.
@@ -109,3 +135,5 @@ Return:
 6. validation findings and moderation/learning consequences;
 7. staged diff, rollback, and postchecks when changes are contemplated;
 8. exact actions performed and explicitly not performed.
+9. when hypotheses are in scope, the causal chain, inference level, measurement
+   contract, compatibility assertions, and ranked backlog with score evidence.

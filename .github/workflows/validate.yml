@@ -37,6 +37,8 @@ jobs:
           python3 -m py_compile \
             skills/ya-rk-structure-codex/scripts/validate_blueprint.py \
             skills/ya-rk-structure-codex/scripts/resolve_effective_settings.py \
+            skills/ya-rk-structure-codex/scripts/validate_hypothesis_blueprint.py \
+            skills/ya-rk-structure-codex/scripts/score_hypotheses.py \
             tools/validate_skill.py \
             tools/package_release.py
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "Yandex Direct EPK Structure"
-  short_description: "Design and validate three-layer EPK structures"
-  default_prompt: "Use $ya-rk-structure-codex to design or validate a supplied Yandex Direct EPK structure as campaign to group to ResponsiveAd; do not execute live changes."
+  short_description: "Design EPK structures and hypothesis cells"
+  default_prompt: "Use $ya-rk-structure-codex to design or validate a Yandex Direct EPK as campaign to group to ResponsiveAd, including coherent hypothesis cells and measurement gates; do not execute live changes."

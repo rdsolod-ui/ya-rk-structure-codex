@@ -82,6 +82,7 @@ FORBIDDEN_FILE_PATTERNS = (
 REQUIRED_RESOURCES = {
     "agents/openai.yaml",
     "examples/blueprint.example.json",
+    "examples/hypothesis-blueprint.example.json",
     "references/object-model.md",
     "references/campaign-layer.md",
     "references/group-layer.md",
@@ -89,9 +90,13 @@ REQUIRED_RESOURCES = {
     "references/inheritance-and-effective-state.md",
     "references/assembly-workflow.md",
     "references/change-control.md",
+    "references/hypothesis-model.md",
+    "references/measurement-and-experiments.md",
     "references/official-sources.md",
     "scripts/resolve_effective_settings.py",
     "scripts/validate_blueprint.py",
+    "scripts/validate_hypothesis_blueprint.py",
+    "scripts/score_hypotheses.py",
 }
 OFFICIAL_SOURCE_URLS = {
     "https://yandex.ru/support/direct/ru/llms.txt",
@@ -100,6 +105,10 @@ OFFICIAL_SOURCE_URLS = {
     "https://yandex.ru/support/direct/ru/unified-performance-campaign/create-campaign",
     "https://yandex.ru/support/direct/ru/unified-performance-campaign/create-group",
     "https://yandex.ru/support/direct/ru/unified-performance-campaign/create-comb-ad",
+    "https://yandex.ru/support/direct/ru/campaigns/experiments",
+    "https://yandex.ru/support/direct/ru/efficiency/ad-groups",
+    "https://yandex.ru/support/direct/ru/efficiency/reformulation",
+    "https://yandex.ru/support/direct/ru/statistics/profit-and-value",
     "https://yandex.ru/dev/direct/doc/ru/campaigns/add-unified-campaign",
     "https://yandex.ru/dev/direct/doc/ru/adgroups/add",
     "https://yandex.ru/dev/direct/doc/ru/ads/add",
@@ -219,10 +228,21 @@ def validate_skill(skill_dir: Path) -> list[str]:
             if not isinstance(example, dict):
                 errors.append("blueprint example must be a JSON object")
 
-    offline_scripts = (
-        skill_dir / "scripts" / "validate_blueprint.py",
-        skill_dir / "scripts" / "resolve_effective_settings.py",
-    )
+    hypothesis_path = skill_dir / "examples" / "hypothesis-blueprint.example.json"
+    if hypothesis_path.is_file():
+        try:
+            hypothesis_example = json.loads(hypothesis_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            errors.append(f"invalid hypothesis example JSON: {exc}")
+        else:
+            if not isinstance(hypothesis_example, dict):
+                errors.append("hypothesis example must be a JSON object")
+            elif hypothesis_example.get("schema_version") != "hypothesis-blueprint/1.0":
+                errors.append("hypothesis example must use hypothesis-blueprint/1.0")
+            elif hypothesis_example.get("execute") is not False:
+                errors.append("hypothesis example must keep execute=false")
+
+    offline_scripts = sorted((skill_dir / "scripts").glob("*.py"))
     for script_path in offline_scripts:
         if not script_path.is_file():
             continue

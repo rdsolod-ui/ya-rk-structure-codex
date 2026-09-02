@@ -41,6 +41,16 @@ have changed—refresh the relevant official pages and the API changelog.
 - [Geotargeting](https://yandex.ru/support/direct/ru/efficiency/geotargeting)
 - [Time targeting](https://yandex.ru/support/direct/ru/efficiency/timetargeting)
 
+## Hypotheses, experiments, and measurement
+
+- [Campaign A/B experiments](https://yandex.ru/support/direct/ru/campaigns/experiments)
+- [Experiments with ads and optimized rotation](https://yandex.ru/support/direct/ru/efficiency/ad-groups)
+- [Audience segments](https://yandex.ru/support/direct/ru/impression-criteria/retargeting-lists)
+- [Title and text recommendations](https://yandex.ru/support/direct/ru/efficiency/text-and-title)
+- [Personalization](https://yandex.ru/support/direct/ru/efficiency/reformulation)
+- [Performance campaign statistics](https://yandex.ru/support/direct/ru/statistics/performance-stat-guide)
+- [Income and conversion value](https://yandex.ru/support/direct/ru/statistics/profit-and-value)
+
 ## API v5 objects and methods
 
 - [Campaign object](https://yandex.ru/dev/direct/doc/ru/objects/campaign)

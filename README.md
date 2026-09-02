@@ -17,6 +17,10 @@ The skill maps business intent and Yandex Direct UI concepts to API v5
 objects, explains inheritance and effective settings, and produces an
 approval-gated campaign blueprint before any account mutation.
 
+Version 0.2.0 also formalizes combinatorial hypothesis design: one coherent
+`ResponsiveAd` cell, a pre-registered measurement contract, explicit
+screening-versus-causal inference, and a transparent ordinal backlog score.
+
 It is intentionally narrower than a general Yandex Direct audit skill. It
 does not optimize a live account, call authenticated endpoints or mirror
 Yandex documentation. The repository contains no advertiser exports,
@@ -26,7 +30,7 @@ credentials or private account data.
 
 - Use **ya-rk-structure-codex** for field-level EPK architecture,
   campaign/group/ResponsiveAd ownership, inheritance, offline blueprints, and
-  structural QA.
+  structural QA, hypothesis cells, and experiment-ready planning.
 - Use [ya-direct-codex](https://github.com/rdsolod-ui/ya-direct-codex) for the
   broader Yandex Direct documentation map, performance audits, reporting,
   measurement, API operations, and separately authorized account work.
@@ -51,7 +55,8 @@ Invoke it with:
 
 ```text
 Use $ya-rk-structure-codex to design a Search and Network campaign blueprint,
-show inherited and effective settings for every layer, and validate it.
+show inherited and effective settings for every layer, build coherent
+hypothesis cells with measurement gates, and validate them.
 Do not make live changes.
 ```
 
@@ -78,7 +83,11 @@ npx --yes skills add rdsolod-ui/ya-rk-structure-codex \
   вариантов и объявлений в группе;
 - отделить документированные API-поля от UI-only настроек и неоднозначностей;
 - подготовить точный change set, preflight и rollback без самовольного
-  изменения действующей рекламы.
+  изменения действующей рекламы;
+- собрать причинную цепочку гипотезы от сегмента и барьера до оплаченной
+  конверсии, не смешивая разные офферы в одной ячейке;
+- отделить адаптивный скрининг элементов от причинного A/B-подтверждения и
+  заранее зафиксировать primary, guardrails, MDE, выборку и окно дозревания.
 
 Пример:
 
@@ -107,6 +116,24 @@ python3 skills/ya-rk-structure-codex/scripts/resolve_effective_settings.py \
   skills/ya-rk-structure-codex/examples/blueprint.example.json
 ```
 
+Hypothesis Blueprint 1.0 has its own validator and ranking helper:
+
+```bash
+python3 skills/ya-rk-structure-codex/scripts/validate_hypothesis_blueprint.py \
+  skills/ya-rk-structure-codex/examples/hypothesis-blueprint.example.json
+python3 skills/ya-rk-structure-codex/scripts/score_hypotheses.py \
+  skills/ya-rk-structure-codex/examples/hypothesis-blueprint.example.json
+```
+
+The validator rejects live-execution intent, incomplete causal chains,
+multi-factor claims disguised as single-factor tests, causal claims from
+adaptive screening, invalid allocation/statistical fields, incompatible
+creative counts, missing compatibility assertions, uncontrolled
+personalization, and conversion value mislabeled as revenue. Passing proves
+contract consistency only—not market truth, power, tracking, moderation, or
+future performance. The score ranks a documented backlog on six 1–5 inputs;
+it is not expected lift, win probability, or financial value.
+
 It is a planning guardrail, not an official Yandex API schema validator. Live
 API capabilities, field limits and enum values can change; re-check the
 official documentation before an authorized write.
@@ -118,7 +145,8 @@ skills/ya-rk-structure-codex/
 ├── SKILL.md
 ├── agents/openai.yaml
 ├── examples/
-│   └── blueprint.example.json
+│   ├── blueprint.example.json
+│   └── hypothesis-blueprint.example.json
 ├── references/
 │   ├── object-model.md
 │   ├── campaign-layer.md
@@ -127,10 +155,14 @@ skills/ya-rk-structure-codex/
 │   ├── inheritance-and-effective-state.md
 │   ├── assembly-workflow.md
 │   ├── change-control.md
+│   ├── hypothesis-model.md
+│   ├── measurement-and-experiments.md
 │   └── official-sources.md
 └── scripts/
     ├── validate_blueprint.py
-    └── resolve_effective_settings.py
+    ├── resolve_effective_settings.py
+    ├── validate_hypothesis_blueprint.py
+    └── score_hypotheses.py
 ```
 
 The entrypoint stays concise and loads only the reference needed for the
@@ -144,6 +176,8 @@ python3 -m unittest discover -s tests -v
 python3 -m py_compile \
   skills/ya-rk-structure-codex/scripts/validate_blueprint.py \
   skills/ya-rk-structure-codex/scripts/resolve_effective_settings.py \
+  skills/ya-rk-structure-codex/scripts/validate_hypothesis_blueprint.py \
+  skills/ya-rk-structure-codex/scripts/score_hypotheses.py \
   tools/validate_skill.py \
   tools/package_release.py
 npx --yes skills@1.5.20 add . --list
@@ -153,7 +187,7 @@ Build a release package from a clean checkout whose `HEAD` is the requested
 tag:
 
 ```bash
-python3 tools/package_release.py v0.1.0
+python3 tools/package_release.py v0.2.0
 ```
 
 The command creates a source ZIP and adjacent SHA-256 checksum in `dist/`.

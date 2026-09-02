@@ -82,7 +82,23 @@ For every group/ad, calculate:
 
 Never replace `unknown` with a convenient inherited value.
 
-## 6. Validate offline
+## 6. Add a hypothesis contract when requested
+
+Read `hypothesis-model.md` and `measurement-and-experiments.md`. Keep the
+structural campaign blueprint and the experiment record as separate artifacts:
+
+- the structure blueprint describes what owns each setting and its effective
+  state;
+- Hypothesis Blueprint 1.0 describes why a coherent cell should work, how it
+  will be measured, and what conclusion the design can support.
+
+Use `examples/hypothesis-blueprint.example.json`. Do not embed different
+segments, offers, angles, or landings in one cell. Label element reports and
+within-group comparisons as screening. For a causal campaign A/B plan, hold
+personalization and all non-factors constant, declare audience allocation and
+proportional budgets, and pre-register statistics and maturation.
+
+## 7. Validate offline
 
 From the skill directory:
 
@@ -90,6 +106,8 @@ From the skill directory:
 python3 scripts/validate_blueprint.py examples/blueprint.example.json
 python3 scripts/validate_blueprint.py --json examples/blueprint.example.json
 python3 scripts/resolve_effective_settings.py examples/blueprint.example.json
+python3 scripts/validate_hypothesis_blueprint.py examples/hypothesis-blueprint.example.json
+python3 scripts/score_hypotheses.py examples/hypothesis-blueprint.example.json
 ```
 
 The validator exposes two finding buckets:
@@ -103,7 +121,7 @@ mean that a warning is resolved or that a live request is authorized.
 
 Passing does not prove that the live Yandex API will accept a payload.
 
-## 7. Produce the deliverable
+## 8. Produce the deliverable
 
 Return:
 
@@ -118,6 +136,9 @@ Return:
    `target_reference`, `preflight_snapshot`, `diff_reference`, `rollback_plan`,
    and a nonempty `postchecks` list;
 7. explicit statement that no live write occurred.
+8. when hypotheses are in scope, causal chain, evidence level, primary and
+   guardrail metrics, statistical unknowns, compatibility assertions, and the
+   transparent ordinal backlog score.
 
 ## Portable JSON shape
 

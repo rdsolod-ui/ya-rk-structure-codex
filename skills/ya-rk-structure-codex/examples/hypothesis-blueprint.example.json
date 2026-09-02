@@ -1,0 +1,206 @@
+{
+  "schema_version": "hypothesis-blueprint/1.0",
+  "mode": "design",
+  "execute": false,
+  "change_control": {
+    "live_execution": false,
+    "authorization": "not_requested"
+  },
+  "scope": {
+    "placements": [
+      "SEARCH"
+    ],
+    "analysis_strata": [
+      "SEARCH"
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "HYP-001",
+      "status": "backlog",
+      "observation": {
+        "statement": "Synthetic brief: some high-intent visitors need explicit eligibility conditions before clicking.",
+        "evidence": {
+          "status": "requires_confirmation",
+          "source": null
+        }
+      },
+      "segment": {
+        "definition": "High-intent Search visitors comparing a defined service category.",
+        "intent_stage": "transactional"
+      },
+      "context": {
+        "placements": [
+          "SEARCH"
+        ],
+        "device": "all"
+      },
+      "barrier_or_motive": "Unclear eligibility conditions create uncertainty and low-quality clicks.",
+      "offer": {
+        "factual_terms": "State only verified eligibility and purchase conditions from the landing.",
+        "landing_proof": "The same conditions are visible before the primary landing CTA."
+      },
+      "angle": "Reduce uncertainty through explicit qualification.",
+      "hook": "Show the core eligibility condition in the first title.",
+      "proof": "Repeat the exact condition and limitations on the landing.",
+      "cta": "Check conditions",
+      "landing": {
+        "url": "https://example.invalid/offer",
+        "message_match": "The eligibility condition and next step match the ad without adding a new offer."
+      },
+      "mechanism": "Clear conditions should filter unsuitable clicks and improve the share of paid orders among clicks.",
+      "test_unit": {
+        "method": "campaign_ab",
+        "owner_layer": "responsive_ad",
+        "factor": "prequalification_hook",
+        "changed_components": [
+          "hook"
+        ],
+        "control": "Current factual title without the eligibility condition.",
+        "variant": "Factual title containing the verified eligibility condition.",
+        "coherent_bundle": false,
+        "inference_scope": "single_factor",
+        "causal_confirmation": true,
+        "randomized_audience_split": true,
+        "allocation_percent": {
+          "control": 50,
+          "variant": 50
+        },
+        "budgets_proportional": {
+          "status": "confirmed",
+          "evidence": "Design invariant; verify again before staging."
+        },
+        "held_constant": [
+          "bidding strategy",
+          "optimization goal",
+          "attribution model",
+          "placements and geography",
+          "audience rules",
+          "landing destination and offer",
+          "personalization",
+          "measurement and maturation cutoff"
+        ],
+        "inference_limit": "Confirms the declared hook change only if exposure, traffic mix, moderation, and measurement remain valid."
+      },
+      "metrics": {
+        "primary": {
+          "name": "paid_cpa",
+          "kind": "financial",
+          "source": {
+            "status": "requires_confirmation",
+            "value": null,
+            "required_source": "Verified paid-order ledger joined to ad spend."
+          },
+          "direction": "decrease"
+        },
+        "secondary": [
+          {
+            "name": "ctr",
+            "kind": "diagnostic"
+          },
+          {
+            "name": "click_to_paid_cr",
+            "kind": "business_proxy"
+          }
+        ],
+        "guardrails": [
+          {
+            "name": "paid_order_volume",
+            "kind": "business_outcome",
+            "direction": "not_decrease_beyond_threshold",
+            "threshold": {
+              "status": "requires_confirmation",
+              "value": null
+            }
+          },
+          {
+            "name": "refund_rate",
+            "kind": "financial",
+            "direction": "not_increase_beyond_threshold",
+            "threshold": {
+              "status": "requires_confirmation",
+              "value": null
+            }
+          }
+        ]
+      },
+      "statistics": {
+        "baseline": {
+          "status": "requires_confirmation",
+          "value": null,
+          "unit": "currency_per_paid_order",
+          "source": null
+        },
+        "mde": {
+          "status": "requires_confirmation",
+          "value": null,
+          "unit": "relative_change"
+        },
+        "alpha": 0.05,
+        "power": 0.8,
+        "sample_per_variant": {
+          "status": "requires_confirmation",
+          "value": null,
+          "unit": "eligible_observations"
+        },
+        "duration": {
+          "status": "requires_confirmation",
+          "value": null,
+          "unit": "days",
+          "minimum_platform_readiness_note": "Allow for roughly 7-14 learning days and check at least 10 conversions per week per variant; calculate statistical power separately."
+        },
+        "maturation_window": {
+          "status": "requires_confirmation",
+          "value": null,
+          "unit": "days"
+        }
+      },
+      "decision_rules": {
+        "winner": "Primary effect passes the predeclared statistical and practical thresholds and every guardrail passes.",
+        "loser": "Primary effect is materially worse or a predeclared guardrail fails.",
+        "inconclusive": "The confidence interval includes both useful and non-useful effects or the sample is insufficient.",
+        "invalid": "Tracking, exposure, moderation, budget symmetry, traffic mix, or factor isolation is broken."
+      },
+      "dependencies": [
+        "Paid-order and refund measurement is verified before exposure.",
+        "Both variants pass moderation and are available for the same period.",
+        "No simultaneous conflicting campaign, group, ad, or landing change occurs."
+      ],
+      "combinatorial_cell": {
+        "semantic_thesis": "Explicit verified conditions reduce uncertainty for high-intent visitors without changing the offer.",
+        "titles": [
+          "Check verified conditions",
+          "Clear terms before purchase"
+        ],
+        "texts": [
+          "Review the exact eligibility terms and the next step before purchase.",
+          "The landing repeats every stated condition and limitation."
+        ],
+        "images": [
+          "synthetic-asset-condition-card"
+        ],
+        "videos": [],
+        "compatibility_assertions": [
+          "All elements express one prequalification angle.",
+          "Every condition is factual and present on the landing.",
+          "No title, text, or asset introduces a conflicting price, date, or eligibility rule.",
+          "The CTA matches a high-intent comparison stage.",
+          "Each element remains understandable without a specific neighboring element."
+        ],
+        "personalization": {
+          "status": "held_constant",
+          "value": false
+        }
+      },
+      "prioritization": {
+        "impact": 4,
+        "confidence": 2,
+        "reach_data": 3,
+        "ease": 4,
+        "isolation": 5,
+        "risk": 2,
+        "evidence": "Synthetic ordinal example only; replace every score with advertiser-specific evidence."
+      }
+    }
+  ]
+}

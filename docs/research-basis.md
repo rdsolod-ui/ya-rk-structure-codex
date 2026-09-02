@@ -47,6 +47,29 @@ Cross-layer behavior was checked against the relevant official pages:
 - [Strategies](https://yandex.ru/support/direct/ru/strategies/select-strategy)
 - [Attribution models](https://yandex.ru/support/direct/ru/statistics/attribution-model)
 
+## Hypothesis and experiment sources
+
+The v0.2.0 extension was checked against the official behavior of
+combinatorial ads, adaptive ad rotation, campaign experiments, targeting,
+personalization, and performance reporting:
+
+- [Combinatorial ad creation](https://yandex.ru/support/direct/ru/unified-performance-campaign/create-comb-ad)
+- [Campaign A/B experiments](https://yandex.ru/support/direct/ru/campaigns/experiments)
+- [Experiments with ads](https://yandex.ru/support/direct/ru/efficiency/ad-groups)
+- [Autotargeting](https://yandex.ru/support/direct/ru/impression-criteria/autotargeting)
+- [Audience segments](https://yandex.ru/support/direct/ru/impression-criteria/retargeting-lists)
+- [Title and text recommendations](https://yandex.ru/support/direct/ru/efficiency/text-and-title)
+- [Personalization](https://yandex.ru/support/direct/ru/efficiency/reformulation)
+- [Performance campaign statistics](https://yandex.ru/support/direct/ru/statistics/performance-stat-guide)
+- [Income and conversion value](https://yandex.ru/support/direct/ru/statistics/profit-and-value)
+
+The platform documents automated combination selection and optimized ad
+rotation. Therefore, the skill treats element and within-group comparisons as
+screening, not randomized causal estimates. Its `one hypothesis cell` model,
+causal chain, pre-registration contract, and ordinal prioritization formula are
+project methodology built on those constraints; they are not Yandex product
+claims.
+
 ## Evidence policy
 
 Each field should retain one of four labels: documented API behavior,
