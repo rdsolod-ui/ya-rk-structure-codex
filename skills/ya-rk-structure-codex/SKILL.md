@@ -161,3 +161,11 @@ Return:
 10. for a completed binary A/B test, frozen hypothesis identity, readiness,
     validity and SRM gates, effect with interval, decision reasons, guardrails,
     limitations, and an explicit `decision_authorizes_rollout=false`.
+
+## Карта идентификаторов рекламных гипотез
+
+1. До сборки присвой стабильные ключи проекту, направлению, аудитории, гипотезе и варианту. Храни их отдельно от изменяемых названий и ID рекламной системы. Для черновика ID может оставаться пустым.
+
+2. Пример пары — workshop-search-price-a и workshop-search-price-b. Зафиксируй одинаковую посадочную, аудиторию, цель и единственное различие. При разделении поиска и сетей используй отдельные пары.
+
+3. Выгрузи campaign_key, group_key, variant_key, platform_id, URL, utm_campaign, utm_content, goal. Проверь отсутствие коллизий, потерянных родителей и подмены вариантов при переименовании. Сверь количество сущностей по уровням до и после записи.
